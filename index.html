@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>EliteCommerce — Shop the Finest</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-dot" id="cursor-dot"></div>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ AUTH PAGE -->
+<div id="auth-page" class="page active">
+  <div class="auth-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <div class="auth-layout">
+    <div class="auth-left">
+      <div class="auth-brand-big">
+        <div class="brand-crest">⚜</div>
+        <h1 class="brand-headline">Elite<br/>Commerce</h1>
+        <p class="brand-desc">Where connoisseurs shop.<br/>Curated luxury, unmatched convenience.</p>
+        <div class="auth-stats">
+          <div class="stat"><span class="stat-n">2M+</span><span class="stat-l">Products</span></div>
+          <div class="stat"><span class="stat-n">150+</span><span class="stat-l">Brands</span></div>
+          <div class="stat"><span class="stat-n">4.9★</span><span class="stat-l">Rating</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="auth-right">
+      <div class="auth-card">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="login" onclick="switchTab('login')">Sign In</button>
+          <button class="auth-tab" data-tab="register" onclick="switchTab('register')">Create Account</button>
+        </div>
+        <!-- Login -->
+        <form id="login-form" class="auth-form active" onsubmit="doLogin(event)">
+          <div class="form-field">
+            <label>Email Address</label>
+            <div class="input-wrap"><span class="input-icon">✉</span><input type="email" id="l-email" placeholder="you@example.com" required/></div>
+          </div>
+          <div class="form-field">
+            <label>Password</label>
+            <div class="input-wrap"><span class="input-icon">🔒</span><input type="password" id="l-pass" placeholder="••••••••" required/></div>
+          </div>
+          <div class="auth-err" id="l-err"></div>
+          <button type="submit" class="btn-auth">Sign In <span class="btn-arrow">→</span></button>
+          <p class="auth-hint">Demo: use any email + password to create a new account first.</p>
+        </form>
+        <!-- Register -->
+        <form id="register-form" class="auth-form" onsubmit="doRegister(event)">
+          <div class="form-field">
+            <label>Full Name</label>
+            <div class="input-wrap"><span class="input-icon">👤</span><input type="text" id="r-name" placeholder="Your Full Name" required/></div>
+          </div>
+          <div class="form-field">
+            <label>Email Address</label>
+            <div class="input-wrap"><span class="input-icon">✉</span><input type="email" id="r-email" placeholder="you@example.com" required/></div>
+          </div>
+          <div class="form-field">
+            <label>Password</label>
+            <div class="input-wrap"><span class="input-icon">🔒</span><input type="password" id="r-pass" placeholder="Min. 6 characters" required/></div>
+          </div>
+          <div class="auth-err" id="r-err"></div>
+          <button type="submit" class="btn-auth">Create Account <span class="btn-arrow">→</span></button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ STORE PAGE -->
+<div id="store-page" class="page">
+
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <!-- Brand -->
+      <div class="h-brand" onclick="navHome()">
+        <span class="h-crest">⚜</span>
+        <span class="h-name">EliteCommerce</span>
+      </div>
+      <!-- Search -->
+      <div class="h-search">
+        <div class="search-box" id="search-box">
+          <span class="search-ico">⌕</span>
+          <input type="text" id="search-inp" placeholder="Search products, brands, categories…" onkeydown="if(event.key==='Enter')doSearch()"/>
+          <button class="search-go" onclick="doSearch()">Search</button>
+        </div>
+      </div>
+      <!-- Actions -->
+      <div class="h-actions">
+        <button class="h-act" onclick="toggleWishlist()" title="Wishlist">
+          <span class="h-act-ico">♡</span>
+          <span class="h-act-lbl">Wishlist</span>
+          <span class="act-badge" id="wish-badge">0</span>
+        </button>
+        <button class="h-act" onclick="toggleProfile()" title="Profile">
+          <span class="h-act-ico">◉</span>
+          <span class="h-act-lbl" id="h-uname">Profile</span>
+        </button>
+        <button class="h-act cart-act" onclick="openCart()" title="Cart">
+          <span class="h-act-ico">⊞</span>
+          <span class="h-act-lbl">Cart</span>
+          <span class="act-badge" id="cart-badge">0</span>
+        </button>
+        <button class="h-act logout-act" onclick="doLogout()" title="Logout">
+          <span class="h-act-ico">⏻</span>
+        </button>
+      </div>
+    </div>
+    <!-- Category Nav -->
+    <nav class="cat-nav">
+      <div class="cat-track" id="cat-track">
+        <button class="cat-btn active" data-cat="For You">✦ For You</button>
+        <button class="cat-btn" data-cat="Fashion">Fashion</button>
+        <button class="cat-btn" data-cat="Mobiles">Mobiles</button>
+        <button class="cat-btn" data-cat="Beauty">Beauty</button>
+        <button class="cat-btn" data-cat="Electronics">Electronics</button>
+        <button class="cat-btn" data-cat="Home">Home</button>
+        <button class="cat-btn" data-cat="Appliances">Appliances</button>
+        <button class="cat-btn" data-cat="Toys">Toys</button>
+        <button class="cat-btn" data-cat="Babies">Babies</button>
+        <button class="cat-btn" data-cat="Food & Health">Food & Health</button>
+        <button class="cat-btn" data-cat="Auto Accessories">Auto Accessories</button>
+        <button class="cat-btn" data-cat="Sports & Fitness">Sports & Fitness</button>
+        <button class="cat-btn" data-cat="Books & Media">Books & Media</button>
+        <button class="cat-btn" data-cat="Furniture">Furniture</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- MAIN -->
+  <main class="store-main" id="store-main">
+
+    <!-- HERO BANNER -->
+    <section class="hero-section" id="hero-section">
+      <div class="hero-slides" id="hero-slides">
+        <div class="hero-slide active" data-bg="0">
+          <div class="slide-bg" style="background:linear-gradient(130deg,#4a0011 0%,#800020 40%,#0d1b4b 100%)"></div>
+          <div class="slide-noise"></div>
+          <div class="slide-body">
+            <div class="slide-eyebrow">New Arrival 2024</div>
+            <h2 class="slide-title">iPhone 15<br/><em>Pro Max</em></h2>
+            <p class="slide-sub">Titanium design. A17 Pro chip. 48MP camera system.</p>
+            <div class="slide-price-row">
+              <span class="slide-price">₹1,34,900</span>
+              <span class="slide-strike">₹1,49,900</span>
+              <span class="slide-off">10% OFF</span>
+            </div>
+            <button class="slide-cta" onclick="loadCat('Mobiles')">Shop Now →</button>
+          </div>
+          <div class="slide-visual">
+            <div class="slide-glow"></div>
+            <img src="https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=500&q=85" alt="iPhone 15 Pro Max" onerror="this.parentNode.innerHTML='<div class=slide-emoji>📱</div>'"/>
+          </div>
+        </div>
+        <div class="hero-slide" data-bg="1">
+          <div class="slide-bg" style="background:linear-gradient(130deg,#0d1b4b 0%,#1a2f6e 40%,#4a0011 100%)"></div>
+          <div class="slide-noise"></div>
+          <div class="slide-body">
+            <div class="slide-eyebrow">Fashion Week Sale</div>
+            <h2 class="slide-title">Style<br/><em>Redefined</em></h2>
+            <p class="slide-sub">Nike, Adidas, Zara, Levi's — up to 50% off.</p>
+            <div class="slide-price-row">
+              <span class="slide-price">From ₹499</span>
+              <span class="slide-off">50% OFF</span>
+            </div>
+            <button class="slide-cta" onclick="loadCat('Fashion')">Explore →</button>
+          </div>
+          <div class="slide-visual">
+            <div class="slide-glow" style="background:radial-gradient(circle,rgba(26,47,110,.8),transparent 70%)"></div>
+            <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=500&q=85" alt="Fashion" onerror="this.parentNode.innerHTML='<div class=slide-emoji>👗</div>'"/>
+          </div>
+        </div>
+        <div class="hero-slide" data-bg="2">
+          <div class="slide-bg" style="background:linear-gradient(130deg,#2d0a4e 0%,#800020 50%,#0d1b4b 100%)"></div>
+          <div class="slide-noise"></div>
+          <div class="slide-body">
+            <div class="slide-eyebrow">Electronics Mega Sale</div>
+            <h2 class="slide-title">Premium<br/><em>Tech</em></h2>
+            <p class="slide-sub">MacBook, Sony, Samsung — the finest gear awaits.</p>
+            <div class="slide-price-row">
+              <span class="slide-price">Up to 30% OFF</span>
+              <span class="slide-off">Elite Deals</span>
+            </div>
+            <button class="slide-cta" onclick="loadCat('Electronics')">Discover →</button>
+          </div>
+          <div class="slide-visual">
+            <div class="slide-glow" style="background:radial-gradient(circle,rgba(128,0,32,.6),transparent 70%)"></div>
+            <img src="https://images.unsplash.com/photo-1517336714731-489689fd1ca8?w=500&q=85" alt="MacBook" onerror="this.parentNode.innerHTML='<div class=slide-emoji>💻</div>'"/>
+          </div>
+        </div>
+        <div class="hero-slide" data-bg="3">
+          <div class="slide-bg" style="background:linear-gradient(130deg,#800020 0%,#2d0a4e 50%,#1a2f6e 100%)"></div>
+          <div class="slide-noise"></div>
+          <div class="slide-body">
+            <div class="slide-eyebrow">Beauty Vault</div>
+            <h2 class="slide-title">Luxury<br/><em>Beauty</em></h2>
+            <p class="slide-sub">Charlotte Tilbury, Dyson, SK-II — glow different.</p>
+            <div class="slide-price-row">
+              <span class="slide-price">From ₹299</span>
+              <span class="slide-off">17% OFF</span>
+            </div>
+            <button class="slide-cta" onclick="loadCat('Beauty')">Shop Beauty →</button>
+          </div>
+          <div class="slide-visual">
+            <div class="slide-glow" style="background:radial-gradient(circle,rgba(45,10,78,.7),transparent 70%)"></div>
+            <img src="https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500&q=85" alt="Beauty" onerror="this.parentNode.innerHTML='<div class=slide-emoji>💄</div>'"/>
+          </div>
+        </div>
+      </div>
+      <div class="hero-dots" id="hero-dots"></div>
+      <button class="hero-nav prev" onclick="prevSlide()">‹</button>
+      <button class="hero-nav next" onclick="nextSlide()">›</button>
+      <!-- Floating offer cards -->
+      <div class="offer-float offer-1">
+        <span class="of-emoji">🔥</span>
+        <span class="of-text">Hot Deal</span>
+      </div>
+      <div class="offer-float offer-2">
+        <span class="of-emoji">⚡</span>
+        <span class="of-text">Flash Sale</span>
+      </div>
+    </section>
+
+    <!-- DYNAMIC CONTENT AREA -->
+    <div class="content-area" id="content-area"></div>
+
+  </main>
+</div>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ CART DRAWER -->
+<div class="drawer-mask" id="cart-mask" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cart-drawer">
+  <div class="drawer-header">
+    <h2>Your Cart</h2>
+    <button class="drawer-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-body" id="cart-body"></div>
+  <div class="cart-footer">
+    <div class="cart-total-row">
+      <span>Total</span>
+      <span class="cart-total-val" id="cart-total">₹0</span>
+    </div>
+    <button class="btn-checkout" onclick="openCheckout()">Proceed to Checkout →</button>
+  </div>
+</aside>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ WISHLIST DRAWER -->
+<div class="drawer-mask" id="wish-mask" onclick="closeWishlist()"></div>
+<aside class="wish-drawer" id="wish-drawer">
+  <div class="drawer-header">
+    <h2>Wishlist ♡</h2>
+    <button class="drawer-close" onclick="closeWishlist()">✕</button>
+  </div>
+  <div class="wish-body" id="wish-body"></div>
+</aside>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ PRODUCT MODAL -->
+<div class="modal-mask" id="prod-mask" onclick="closeProdModal()"></div>
+<div class="prod-modal" id="prod-modal">
+  <button class="modal-close" onclick="closeProdModal()">✕</button>
+  <div class="prod-modal-body" id="prod-modal-body"></div>
+</div>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ CHECKOUT MODAL -->
+<div class="modal-mask checkout-mask" id="chk-mask" onclick="closeCheckout()"></div>
+<div class="checkout-modal" id="chk-modal">
+  <button class="modal-close" onclick="closeCheckout()">✕</button>
+  <div class="chk-inner">
+    <h2 class="chk-title">Checkout</h2>
+    <div class="chk-form">
+      <div class="form-field">
+        <label>Full Delivery Address</label>
+        <div class="input-wrap">
+          <textarea id="chk-addr" rows="3" placeholder="House/Flat No., Street, City, State, PIN…"></textarea>
+        </div>
+      </div>
+      <div class="form-field">
+        <label>Payment Method</label>
+        <div class="input-wrap">
+          <select id="chk-pay">
+            <option>UPI (GPay / PhonePe / Paytm)</option>
+            <option>Credit / Debit Card</option>
+            <option>Net Banking</option>
+            <option>Cash on Delivery</option>
+            <option>EMI – 0% Interest</option>
+            <option>Buy Now Pay Later</option>
+          </select>
+        </div>
+      </div>
+      <div class="chk-summary" id="chk-summary"></div>
+      <button class="btn-auth" onclick="placeOrder()">Place Order ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ PROFILE PANEL -->
+<div class="profile-panel" id="profile-panel">
+  <div class="pp-header">
+    <div class="pp-avatar" id="pp-avatar">E</div>
+    <div class="pp-info">
+      <div class="pp-name" id="pp-name">User</div>
+      <div class="pp-email" id="pp-email">user@example.com</div>
+    </div>
+  </div>
+  <div class="pp-menu">
+    <button onclick="showOrders()">📦 My Orders</button>
+    <button onclick="toggleWishlist();closeProfile()">♡ Wishlist</button>
+    <button onclick="doLogout()">⏻ Logout</button>
+  </div>
+  <div class="pp-orders" id="pp-orders"></div>
+</div>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ ORDER SUCCESS -->
+<div class="order-success-overlay" id="order-success">
+  <div class="order-success-box">
+    <div class="success-checkmark">✓</div>
+    <h2>Order Placed!</h2>
+    <p id="success-order-id">Order #EC000000</p>
+    <p class="success-sub">Your elite items are on their way.</p>
+    <button class="btn-auth" onclick="closeSuccess()">Continue Shopping →</button>
+  </div>
+</div>
+
+<!-- ░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░░ TOAST -->
+<div class="toast-stack" id="toast-stack"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
